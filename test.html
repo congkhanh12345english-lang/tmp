@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App luyện tập quy tắc âm tiết & nguyên âm tiếng Anh</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --panel:#ffffff; --ink:#172033; --muted:#667085;
+      --blue:#1769e0; --blue2:#eaf2ff; --purple:#7a3fd1; --purple2:#f2eaff;
+      --green:#0f9f5f; --green2:#e9fbf2; --orange:#f06d16; --orange2:#fff3e8;
+      --red:#e03131; --yellow:#ffe066; --cyan:#12b5cb;
+      --shadow:0 18px 45px rgba(31,41,55,.12); --soft:0 8px 22px rgba(31,41,55,.08);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:
+      radial-gradient(circle at 8% 10%,rgba(23,105,224,.14),transparent 27%),
+      radial-gradient(circle at 93% 13%,rgba(240,109,22,.13),transparent 28%),
+      linear-gradient(135deg,#f7fbff 0%,#eef4ff 45%,#fff7ed 100%); color:var(--ink); min-height:100vh}
+    .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;overflow:auto;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border-right:1px solid rgba(23,105,224,.12);padding:22px;box-shadow:8px 0 28px rgba(31,41,55,.06)}
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+    .logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;display:grid;place-items:center;font-weight:900;font-size:25px;box-shadow:var(--soft)}
+    .brand h1{font-size:18px;line-height:1.15;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    nav{display:grid;gap:9px}.navbtn{border:0;text-align:left;border-radius:16px;padding:13px 14px;background:transparent;color:#344054;font-weight:750;cursor:pointer;display:flex;gap:10px;align-items:center;transition:.2s}.navbtn:hover{background:#f1f5ff}.navbtn.active{background:linear-gradient(135deg,var(--blue),#4c7df0);color:white;box-shadow:0 10px 22px rgba(23,105,224,.28)}
+    .meter{margin-top:20px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:18px;padding:14px}.meter h3{margin:0 0 10px;font-size:14px}.bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:999px;transition:.4s}.small{font-size:12px;color:var(--muted);line-height:1.45}.credit{margin-top:20px;font-weight:800;color:#475467;font-size:13px;text-align:center}
+    main{padding:26px 34px 60px;overflow:hidden}.hero{border-radius:30px;padding:28px;background:linear-gradient(135deg,#133b93 0%,#1769e0 46%,#7a3fd1 100%);color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;right:-80px;top:-80px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.14)}.hero h2{font-size:34px;margin:0 0 8px;letter-spacing:-.6px}.hero p{margin:0;max-width:880px;color:#eaf2ff;line-height:1.55}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.chip{padding:8px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:999px;font-weight:750;font-size:13px}
+    .screen{display:none;margin-top:24px}.screen.active{display:block}.grid{display:grid;gap:18px}.grid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:rgba(255,255,255,.9);border:1px solid rgba(17,24,39,.08);border-radius:var(--radius);padding:20px;box-shadow:var(--soft)}.card h3{margin:0 0 12px;font-size:20px}.card h4{margin:0 0 10px;font-size:17px}.muted{color:var(--muted)}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:850}.tag.blue{background:var(--blue2);color:var(--blue)}.tag.purple{background:var(--purple2);color:var(--purple)}.tag.green{background:var(--green2);color:var(--green)}.tag.orange{background:var(--orange2);color:var(--orange)}
+    .rule-card{border-radius:24px;overflow:hidden;background:white;border:1px solid #e5e7eb;box-shadow:var(--soft)}.rule-head{padding:15px 18px;color:#fff;font-weight:900;font-size:18px}.rule-body{padding:16px;display:grid;gap:10px}.line{border-radius:14px;padding:12px 13px;background:#f8fafc;border:1px solid #e6eaf0;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}.ipa{font-family:"Charis SIL","Doulos SIL",Arial,sans-serif;color:var(--red);font-weight:900}.rule-blue .rule-head{background:linear-gradient(135deg,var(--blue),#2a8cff)}.rule-purple .rule-head{background:linear-gradient(135deg,var(--purple),#9b5de5)}.rule-green .rule-head{background:linear-gradient(135deg,var(--green),#20c997)}.rule-orange .rule-head{background:linear-gradient(135deg,var(--orange),#ff922b)}
+    .note{border-left:5px solid var(--blue);padding:14px 16px;background:#f8fbff;border-radius:16px}.note strong{color:var(--blue)}.formula{font-size:20px;font-weight:900;padding:18px;border-radius:18px;background:linear-gradient(135deg,#fff8db,#eaf2ff);border:1px dashed #f59f00;text-align:center}.pill-row{display:flex;flex-wrap:wrap;gap:8px}.pill{padding:9px 12px;border-radius:999px;background:#f1f5f9;font-weight:800}.pill b{color:var(--red)}
+    .flash-wrap{display:grid;grid-template-columns:1fr 360px;gap:18px}.flashcard{height:350px;border-radius:32px;background:linear-gradient(135deg,#fff,#eef6ff);box-shadow:var(--shadow);border:1px solid #dbeafe;display:grid;place-items:center;text-align:center;padding:28px;position:relative}.word{font-size:64px;font-weight:950;letter-spacing:-1px}.pattern{font-weight:850;color:var(--purple);margin-top:10px}.answer{margin-top:20px;font-size:28px;display:none}.show .answer{display:block}.flash-actions,.quiz-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.btn{border:0;border-radius:15px;padding:12px 15px;font-weight:900;cursor:pointer;background:#eef2ff;color:#1e3a8a;transition:.2s}.btn:hover{transform:translateY(-1px);box-shadow:var(--soft)}.btn.primary{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}.btn.green{background:linear-gradient(135deg,var(--green),#19b68a);color:white}.btn.orange{background:linear-gradient(135deg,var(--orange),#ff922b);color:white}.btn.ghost{background:white;border:1px solid #d0d5dd;color:#344054}.btn.danger{background:#fff1f1;color:var(--red);border:1px solid #ffc9c9}
+    .question{font-size:26px;font-weight:950;line-height:1.25}.options{display:grid;gap:12px;margin-top:16px}.option{border:2px solid #e5e7eb;background:white;border-radius:18px;padding:14px 15px;font-weight:850;text-align:left;cursor:pointer;transition:.18s}.option:hover{border-color:#93c5fd;background:#eff6ff}.option.correct{border-color:#12b76a;background:#ecfdf3}.option.wrong{border-color:#f04438;background:#fff1f3}.feedback{margin-top:14px;border-radius:18px;padding:14px 16px;background:#f8fafc;border:1px solid #e5e7eb;display:none}.feedback.ok{display:block;background:#ecfdf3;border-color:#abefc6}.feedback.no{display:block;background:#fff1f3;border-color:#fecdd3}
+    .progressline{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.scorebox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.score{border-radius:18px;background:#fff;border:1px solid #e5e7eb;padding:13px;text-align:center}.score b{font-size:24px}.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.list li{display:flex;gap:10px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid #edf2f7}.check{color:var(--green);font-weight:900}.soundbtn{border:0;border-radius:10px;background:#dbeafe;color:#1e40af;padding:7px 9px;font-weight:900;cursor:pointer}
+    .syllable-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.mini-card{border:1px solid #e5e7eb;border-radius:18px;padding:14px;background:#fff}.mini-card .big{font-size:26px;font-weight:950}.hl{background:linear-gradient(transparent 55%,#fff08a 55%)}
+    .drag{display:flex;gap:10px;flex-wrap:wrap}.dropzone{min-height:92px;border:2px dashed #cbd5e1;border-radius:18px;padding:12px;background:#f8fafc}.token{display:inline-flex;margin:5px;padding:9px 12px;border-radius:999px;background:white;border:1px solid #d0d5dd;font-weight:900;cursor:grab;box-shadow:var(--soft)}.token.selected{background:#eef2ff;border-color:#6366f1}.hidden{display:none!important}
+    table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border-radius:18px;border:1px solid #e5e7eb;background:#fff}th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left}tr:last-child td{border-bottom:0}th{background:#f1f5f9;font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:#475467}.footer{margin-top:30px;text-align:center;color:#667085;font-size:13px}
+
+    .exercise-card{border-radius:24px;border:1px solid #e5e7eb;background:#fff;box-shadow:var(--soft);overflow:hidden}
+    .exercise-head{padding:16px 18px;color:#fff;font-weight:900;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .exercise-body{padding:18px;display:grid;gap:14px}
+    .example-box{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+    .example-item{padding:12px;border-radius:16px;background:#f8fafc;border:1px solid #e5e7eb}
+    .example-item b{display:block;margin-bottom:6px}
+    .exercise-tools{display:flex;flex-wrap:wrap;gap:10px}
+    .exercise-table-wrap{overflow:auto}
+    .exercise-table td input{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #d0d5dd;font-size:15px}
+    .exercise-table td input:focus{outline:none;border-color:#7a3fd1;box-shadow:0 0 0 4px rgba(122,63,209,.12)}
+    .exercise-table tr.ok td{background:#ecfdf3}
+    .exercise-table tr.no td{background:#fff1f3}
+    .answer-chip{display:inline-block;padding:4px 8px;border-radius:999px;background:#f1f5f9;font-weight:800;color:#475467}
+    .extended-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .segment-card{background:#fff;border:1px solid #e5e7eb;border-radius:24px;padding:18px;box-shadow:var(--soft)}
+    .segment-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+    .segment-note{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;padding:12px 14px;color:#475467}
+    .segment-sheet{display:flex;justify-content:center;padding:12px 0 4px}
+    .segment-table{display:inline-flex;flex-direction:column;gap:2px;align-items:flex-start}
+    .word-banner{display:inline-block;background:#fff200;padding:10px 16px;border-radius:4px;font-size:32px;line-height:1.1;font-weight:900;color:#111827;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+    .word-meaning{margin-left:10px;font-size:14px;color:#667085;font-weight:700}
+    .segment-grid{display:grid;gap:2px;width:max-content}
+    .grapheme-row,.ipa-row{display:contents}
+    .grapheme-box{min-width:92px;height:56px;display:flex;align-items:center;justify-content:center;background:#e8c4a6;border:1px solid #f2e8df;font-size:22px;font-weight:900;color:#111827}
+    .drop-slot{min-width:92px;height:56px;display:flex;align-items:center;justify-content:center;background:#c9cfe3;border:2px dashed #98a2b3;font-size:28px;font-weight:900;color:#0f172a;cursor:pointer}
+    .drop-slot.filled{background:#dce3f8;border-style:solid}
+    .drop-slot.seg-ok{background:#d1fadf !important;border-color:#12b76a !important}
+    .drop-slot.seg-no{background:#fee4e2 !important;border-color:#f04438 !important}
+    .ipa-pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding:14px;border-radius:18px;background:#f7faff;border:1px dashed #b6ccff}
+    .ipa-chip{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid #b6ccff;cursor:grab;font-weight:900;font-size:24px;box-shadow:var(--soft);user-select:none}
+    .ipa-chip.selected{outline:4px solid rgba(122,63,209,.18);border-color:#7a3fd1}
+    .segment-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+    .segment-result{font-size:14px;color:#667085;font-weight:700}
+    .socratic{padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#fff8db,#fff1f2);border:1px dashed #f59f00}
+    .socratic h4{margin:0 0 8px}
+    .socratic ol{margin:0;padding-left:20px;line-height:1.6}
+
+    @media(max-width:980px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.grid.cols4,.grid.cols3,.grid.cols2,.flash-wrap{grid-template-columns:1fr}.hero h2{font-size:28px}main{padding:18px}.word{font-size:48px}}
+    @media print{aside,.flash-actions,.quiz-actions,.btn{display:none!important}.app{display:block}body{background:white}.screen{display:block;page-break-after:always}.hero,.card,.rule-card{box-shadow:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="logo">IPA</div>
+      <div><h1>Vowel Rules Lab</h1><p>Quy tắc âm tiết & nguyên âm</p></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="meter">
+      <h3>Tiến độ luyện tập</h3>
+      <div class="bar"><span id="bar"></span></div>
+      <p class="small" id="progressText">0% hoàn thành</p>
+    </div>
+    <div class="credit">Hà Nguyễn (Hà Phonic)</div>
+  </aside>
+  <main>
+    <section class="hero">
+      <h2>App luyện tập quy tắc phân loại từ 1 âm tiết</h2>
+      <p>Học theo 4 nhóm quy tắc: <b>nguyên âm + phụ âm</b>, <b>nguyên âm + 1 phụ âm + e</b>, <b>nguyên âm + r</b>, và <b>khuôn âm nguyên âm đôi</b>. Có flashcard, luyện chọn đáp án, bảng tự điền phiên âm mở rộng, mini test và âm đọc bằng trình duyệt.</p>
+      <div class="chips"><span class="chip">🎯 Nhận diện mẫu chữ</span><span class="chip">🔊 Nghe từ</span><span class="chip">🧠 Giải thích dễ hiểu</span><span class="chip">✅ Chấm điểm tự động</span></div>
+    </section>
+
+    <section id="learn" class="screen active"></section>
+    <section id="rules" class="screen"></section>
+    <section id="flash" class="screen"></section>
+    <section id="practice" class="screen"></section>
+    <section id="quiz" class="screen"></section>
+    <section id="extended" class="screen"></section>
+    <section id="segment" class="screen"></section>
+    <section id="test" class="screen"></section>
+  </main>
+</div>
+<script>
+const screens = [
+  ['learn','Tổng quan','🏠'], ['rules','Bảng quy tắc','📘'], ['flash','Flashcard','🎴'],
+  ['practice','Luyện nhận diện','🎯'], ['quiz','Quiz nhanh','⚡'], ['extended','Tự điền IPA','✍️'], ['segment','Tách âm kéo thả','🧩'], ['test','Mini Test','📝']
+];
+const nav = document.getElementById('nav');
+screens.forEach(([id,label,icon],i)=>{
+  const b=document.createElement('button'); b.className='navbtn'+(i===0?' active':''); b.innerHTML=`<span>${icon}</span><span>${label}</span>`;
+  b.onclick=()=>showScreen(id); nav.appendChild(b);
+});
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach((b,i)=>b.classList.toggle('active',screens[i][0]===id));
+}
+
+const rules = [
+  {id:'vc', name:'Nguyên âm + phụ âm', color:'blue', icon:'1', short:'V + C', concept:'Từ 1 âm tiết, nguyên âm đứng trước phụ âm thường đọc âm ngắn.', items:[
+    ['a + phụ âm','a đọc là','/æ/','cat, hat, map'], ['e + phụ âm','e đọc là','/e/','pen, hen, bed'], ['o + phụ âm','o đọc là','/ɒ/','dog, hot, box'], ['i + phụ âm','i đọc là','/ɪ/','pig, fish, sit'], ['u + phụ âm','u đọc là','/ʌ/','sun, bus, cup']
+  ]},
+  {id:'vce', name:'Nguyên âm + 1 phụ âm + e', color:'purple', icon:'2', short:'V + C + e', concept:'Chữ e cuối làm nguyên âm trước đó đổi thành âm dài / âm đôi. e cuối thường không đọc thành âm riêng.', items:[
+    ['a + 1 phụ âm + e','a đọc là','/eɪ/','cake, name, gate'], ['e + 1 phụ âm + e','e đọc là','/iː/','these, theme'], ['o + 1 phụ âm + e','o đọc là','/əʊ/','home, note, rose'], ['i + 1 phụ âm + e','i đọc là','/aɪ/','like, time, bike'], ['u + 1 phụ âm + e','u đọc là','/juː/','cute, use, tune']
+  ]},
+  {id:'vr', name:'Nguyên âm + r', color:'green', icon:'3', short:'V + r', concept:'Khi nguyên âm đi với r, âm thường đổi mạnh. Đây là nhóm cần học theo cụm.', items:[
+    ['a + r','a đọc là','/ɑː/','car, far, park'], ['war','ar đọc là','/ɔː/','war, warm'], ['o + r','o đọc là','/ɔː/','for, short, sport'], ['wor','or đọc là','/ɜː/','word, work, world'], ['e + r','e đọc là','/ɜː/','her, verb, term'], ['i + r','i đọc là','/ɜː/','bird, girl, shirt'], ['u + r','u đọc là','/ɜː/','turn, nurse, hurt']
+  ]},
+  {id:'fixed', name:'Khuôn âm nguyên âm đôi', color:'orange', icon:'4', short:'fixed patterns', concept:'Một số cụm nguyên âm có cách đọc khá cố định. Học theo cụm sẽ nhanh hơn học từng chữ cái.', items:[
+    ['ay, ai','đều đọc là','/eɪ/','play, day, rain'], ['oy, oi','đều đọc là','/ɔɪ/','boy, toy, coin'], ['ee','luôn đọc là','/iː/','see, tree, green'], ['eigh','ei đọc là /eɪ/, gh bỏ đi','/eɪ/','eight, weight'], ['igh','i đọc là /aɪ/, gh bỏ đi','/aɪ/','light, night, high']
+  ]}
+];
+const words = [
+  {w:'cat', ipa:'/kæt/', ans:'/æ/', rule:'vc', pattern:'a + phụ âm', tip:'a trong từ ngắn cat đọc /æ/.'},
+  {w:'hat', ipa:'/hæt/', ans:'/æ/', rule:'vc', pattern:'a + phụ âm', tip:'Từ 1 âm tiết: a + t → /æ/.'},
+  {w:'map', ipa:'/mæp/', ans:'/æ/', rule:'vc', pattern:'a + phụ âm', tip:'a bị kẹp bởi phụ âm nên là âm ngắn /æ/.'},
+  {w:'pen', ipa:'/pen/', ans:'/e/', rule:'vc', pattern:'e + phụ âm', tip:'e trong pen đọc /e/.'},
+  {w:'hen', ipa:'/hen/', ans:'/e/', rule:'vc', pattern:'e + phụ âm', tip:'e + n → /e/.'},
+  {w:'dog', ipa:'/dɒɡ/', ans:'/ɒ/', rule:'vc', pattern:'o + phụ âm', tip:'o trong dog đọc /ɒ/.'},
+  {w:'hot', ipa:'/hɒt/', ans:'/ɒ/', rule:'vc', pattern:'o + phụ âm', tip:'o + t → /ɒ/.'},
+  {w:'pig', ipa:'/pɪɡ/', ans:'/ɪ/', rule:'vc', pattern:'i + phụ âm', tip:'i trong pig đọc /ɪ/.'},
+  {w:'sit', ipa:'/sɪt/', ans:'/ɪ/', rule:'vc', pattern:'i + phụ âm', tip:'i + t → /ɪ/.'},
+  {w:'sun', ipa:'/sʌn/', ans:'/ʌ/', rule:'vc', pattern:'u + phụ âm', tip:'u trong sun đọc /ʌ/.'},
+  {w:'cup', ipa:'/kʌp/', ans:'/ʌ/', rule:'vc', pattern:'u + phụ âm', tip:'u + p → /ʌ/.'},
+  {w:'cake', ipa:'/keɪk/', ans:'/eɪ/', rule:'vce', pattern:'a + 1 phụ âm + e', tip:'a + k + e → a đọc /eɪ/, e cuối câm.'},
+  {w:'gate', ipa:'/ɡeɪt/', ans:'/eɪ/', rule:'vce', pattern:'a + 1 phụ âm + e', tip:'a + t + e → /eɪ/.'},
+  {w:'name', ipa:'/neɪm/', ans:'/eɪ/', rule:'vce', pattern:'a + 1 phụ âm + e', tip:'e cuối giúp a đọc /eɪ/.'},
+  {w:'these', ipa:'/ðiːz/', ans:'/iː/', rule:'vce', pattern:'e + 1 phụ âm + e', tip:'e + s + e → /iː/.'},
+  {w:'home', ipa:'/həʊm/', ans:'/əʊ/', rule:'vce', pattern:'o + 1 phụ âm + e', tip:'o + m + e → /əʊ/.'},
+  {w:'note', ipa:'/nəʊt/', ans:'/əʊ/', rule:'vce', pattern:'o + 1 phụ âm + e', tip:'o + t + e → /əʊ/.'},
+  {w:'like', ipa:'/laɪk/', ans:'/aɪ/', rule:'vce', pattern:'i + 1 phụ âm + e', tip:'i + k + e → /aɪ/.'},
+  {w:'time', ipa:'/taɪm/', ans:'/aɪ/', rule:'vce', pattern:'i + 1 phụ âm + e', tip:'i + m + e → /aɪ/.'},
+  {w:'cute', ipa:'/kjuːt/', ans:'/juː/', rule:'vce', pattern:'u + 1 phụ âm + e', tip:'u + t + e → /juː/.'},
+  {w:'use', ipa:'/juːz/', ans:'/juː/', rule:'vce', pattern:'u + 1 phụ âm + e', tip:'u + s + e → /juː/.'},
+  {w:'car', ipa:'/kɑːr/', ans:'/ɑː/', rule:'vr', pattern:'a + r', tip:'a + r → /ɑː/.'},
+  {w:'park', ipa:'/pɑːk/', ans:'/ɑː/', rule:'vr', pattern:'a + r', tip:'ar thường kéo dài /ɑː/.'},
+  {w:'war', ipa:'/wɔːr/', ans:'/ɔː/', rule:'vr', pattern:'war', tip:'war là nhóm đặc biệt: ar đọc /ɔː/.'},
+  {w:'for', ipa:'/fɔːr/', ans:'/ɔː/', rule:'vr', pattern:'o + r', tip:'o + r → /ɔː/.'},
+  {w:'short', ipa:'/ʃɔːt/', ans:'/ɔː/', rule:'vr', pattern:'o + r', tip:'or trong short đọc /ɔː/.'},
+  {w:'word', ipa:'/wɜːd/', ans:'/ɜː/', rule:'vr', pattern:'wor', tip:'wor thường đọc /ɜː/.'},
+  {w:'work', ipa:'/wɜːk/', ans:'/ɜː/', rule:'vr', pattern:'wor', tip:'wor trong work đọc /ɜː/.'},
+  {w:'her', ipa:'/hɜːr/', ans:'/ɜː/', rule:'vr', pattern:'e + r', tip:'er → /ɜː/.'},
+  {w:'bird', ipa:'/bɜːd/', ans:'/ɜː/', rule:'vr', pattern:'i + r', tip:'ir → /ɜː/.'},
+  {w:'turn', ipa:'/tɜːn/', ans:'/ɜː/', rule:'vr', pattern:'u + r', tip:'ur → /ɜː/.'},
+  {w:'play', ipa:'/pleɪ/', ans:'/eɪ/', rule:'fixed', pattern:'ay', tip:'ay thường đọc /eɪ/.'},
+  {w:'rain', ipa:'/reɪn/', ans:'/eɪ/', rule:'fixed', pattern:'ai', tip:'ai thường đọc /eɪ/.'},
+  {w:'boy', ipa:'/bɔɪ/', ans:'/ɔɪ/', rule:'fixed', pattern:'oy', tip:'oy thường đọc /ɔɪ/.'},
+  {w:'coin', ipa:'/kɔɪn/', ans:'/ɔɪ/', rule:'fixed', pattern:'oi', tip:'oi thường đọc /ɔɪ/.'},
+  {w:'see', ipa:'/siː/', ans:'/iː/', rule:'fixed', pattern:'ee', tip:'ee luôn đọc dài /iː/.'},
+  {w:'green', ipa:'/ɡriːn/', ans:'/iː/', rule:'fixed', pattern:'ee', tip:'ee → /iː/.'},
+  {w:'eight', ipa:'/eɪt/', ans:'/eɪ/', rule:'fixed', pattern:'eigh', tip:'eigh: gh câm, ei đọc /eɪ/.'},
+  {w:'weight', ipa:'/weɪt/', ans:'/eɪ/', rule:'fixed', pattern:'eigh', tip:'eigh → /eɪ/, gh bỏ đi.'},
+  {w:'light', ipa:'/laɪt/', ans:'/aɪ/', rule:'fixed', pattern:'igh', tip:'igh: gh câm, i đọc /aɪ/.'},
+  {w:'night', ipa:'/naɪt/', ans:'/aɪ/', rule:'fixed', pattern:'igh', tip:'igh → /aɪ/.'}
+];
+
+
+const extendedSets = [
+  {
+    id:'set1', color:'purple', title:'ay, ai → /eɪ/', rule:'Nhìn thấy <b>ay</b> hoặc <b>ai</b> trong từ, em hãy nghĩ ngay đến âm <span class="ipa">/eɪ/</span>.',
+    sampleWord:'play', sampleIPA:'/pleɪ/', sound:'/eɪ/',
+    note:'Tập trung vào cụm nguyên âm <b>ay/ai</b>. Đừng đoán từng chữ rời nhau.',
+    prompt:['Em nhìn thấy cụm chữ nào?', 'Cụm đó thường đọc thành âm gì?', 'Em đọc thử chậm: phụ âm đầu + âm /eɪ/ + phụ âm cuối được không?'],
+    words:[
+      {word:'day', ipa:'/deɪ/', meaning:'ngày'}, {word:'rain', ipa:'/reɪn/', meaning:'mưa'}, {word:'train', ipa:'/treɪn/', meaning:'tàu hỏa'}, {word:'say', ipa:'/seɪ/', meaning:'nói'}, {word:'may', ipa:'/meɪ/', meaning:'có thể'}, {word:'stay', ipa:'/steɪ/', meaning:'ở lại'}, {word:'way', ipa:'/weɪ/', meaning:'đường đi'}, {word:'gray', ipa:'/ɡreɪ/', meaning:'màu xám'}, {word:'pain', ipa:'/peɪn/', meaning:'đau đớn'}, {word:'main', ipa:'/meɪn/', meaning:'chính'}, {word:'tail', ipa:'/teɪl/', meaning:'cái đuôi'}, {word:'sail', ipa:'/seɪl/', meaning:'thuyền buồm'}, {word:'brain', ipa:'/breɪn/', meaning:'não'}, {word:'delay', ipa:'/dɪˈleɪ/', meaning:'trì hoãn'}, {word:'afraid', ipa:'/əˈfreɪd/', meaning:'lo sợ'}
+    ]
+  },
+  {
+    id:'set2', color:'orange', title:'oy, oi → /ɔɪ/', rule:'Nếu từ có <b>oy</b> hoặc <b>oi</b>, em thường đọc cụm này là <span class="ipa">/ɔɪ/</span>.',
+    sampleWord:'boy', sampleIPA:'/bɔɪ/', sound:'/ɔɪ/',
+    note:'Hãy kéo dài phần cuối một chút để nghe rõ âm <b>oi/oy</b>.',
+    prompt:['Trong từ có oy hay oi?', 'Cụm này phát ra âm đôi nào?', 'Em ghép âm đầu với /ɔɪ/ xem có ra từ đúng không?'],
+    words:[
+      {word:'toy', ipa:'/tɔɪ/', meaning:'đồ chơi'}, {word:'coin', ipa:'/kɔɪn/', meaning:'đồng xu'}, {word:'oil', ipa:'/ɔɪl/', meaning:'dầu ăn'}, {word:'join', ipa:'/dʒɔɪn/', meaning:'tham gia'}, {word:'joy', ipa:'/dʒɔɪ/', meaning:'niềm vui'}, {word:'soil', ipa:'/sɔɪl/', meaning:'đất'}, {word:'boil', ipa:'/bɔɪl/', meaning:'đun sôi'}, {word:'point', ipa:'/pɔɪnt/', meaning:'chỉ tay / điểm'}, {word:'voice', ipa:'/vɔɪs/', meaning:'giọng nói'}, {word:'choice', ipa:'/tʃɔɪs/', meaning:'sự lựa chọn'}, {word:'noise', ipa:'/nɔɪz/', meaning:'tiếng ồn'}, {word:'annoy', ipa:'/əˈnɔɪ/', meaning:'làm phiền'}, {word:'enjoy', ipa:'/ɪnˈdʒɔɪ/', meaning:'thưởng thức'}, {word:'employ', ipa:'/ɪmˈplɔɪ/', meaning:'thuê mướn'}, {word:'destroy', ipa:'/dɪˈstrɔɪ/', meaning:'phá hủy'}
+    ]
+  },
+  {
+    id:'set3', color:'green', title:'ee → /iː/', rule:'Cụm <b>ee</b> rất hay đọc là âm dài <span class="ipa">/iː/</span>.',
+    sampleWord:'see', sampleIPA:'/siː/', sound:'/iː/',
+    note:'Nhớ kéo dài âm như khi cười: “iiiii”.',
+    prompt:['Từ này có cụm ee không?', 'Nếu có ee, em nên nghĩ tới âm ngắn hay âm dài?', 'Em đọc âm /iː/ thật dài rồi ghép vào từ nhé.'],
+    words:[
+      {word:'tree', ipa:'/triː/', meaning:'cái cây'}, {word:'meet', ipa:'/miːt/', meaning:'gặp gỡ'}, {word:'green', ipa:'/ɡriːn/', meaning:'màu xanh'}, {word:'bee', ipa:'/biː/', meaning:'con ong'}, {word:'free', ipa:'/friː/', meaning:'miễn phí'}, {word:'sleep', ipa:'/sliːp/', meaning:'ngủ'}, {word:'deep', ipa:'/diːp/', meaning:'sâu'}, {word:'keep', ipa:'/kiːp/', meaning:'giữ'}, {word:'feed', ipa:'/fiːd/', meaning:'cho ăn'}, {word:'need', ipa:'/niːd/', meaning:'cần'}, {word:'seed', ipa:'/siːd/', meaning:'hạt giống'}, {word:'week', ipa:'/wiːk/', meaning:'tuần'}, {word:'feet', ipa:'/fiːt/', meaning:'bàn chân'}, {word:'sweet', ipa:'/swiːt/', meaning:'ngọt'}, {word:'cheese', ipa:'/tʃiːz/', meaning:'phô mai'}
+    ]
+  },
+  {
+    id:'set4', color:'blue', title:'eigh → /eɪ/', rule:'Trong nhiều từ, <b>eigh</b> đọc là <span class="ipa">/eɪ/</span>; phần <b>gh</b> thường câm.',
+    sampleWord:'eight', sampleIPA:'/eɪt/', sound:'/eɪ/',
+    note:'Mẹo nhớ: thấy <b>eigh</b> → bỏ qua <b>gh</b>, giữ âm <b>ei = /eɪ/</b>.',
+    prompt:['Em có thấy cụm eigh không?', 'Trong cụm đó, phần nào thường không phát âm?', 'Vậy em giữ lại âm chính nào để đọc?'],
+    words:[
+      {word:'weight', ipa:'/weɪt/', meaning:'cân nặng'}, {word:'sleigh', ipa:'/sleɪ/', meaning:'xe trượt tuyết'}, {word:'neigh', ipa:'/neɪ/', meaning:'tiếng ngựa hí'}, {word:'skein', ipa:'/skeɪn/', meaning:'cuộn len'}, {word:'freight', ipa:'/freɪt/', meaning:'hàng hóa'}, {word:'weighty', ipa:'/ˈweɪti/', meaning:'nặng nề'}, {word:'neighbor', ipa:'/ˈneɪbə/', meaning:'hàng xóm'}, {word:'eighteen', ipa:'/ˌeɪˈtiːn/', meaning:'mười tám'}, {word:'eighty', ipa:'/ˈeɪti/', meaning:'tám mươi'}, {word:'lightweight', ipa:'/ˈlaɪtweɪt/', meaning:'hạng nhẹ'}
+    ]
+  },
+  {
+    id:'set5', color:'orange', title:'igh → /aɪ/', rule:'Trong nhiều từ, <b>igh</b> đọc là <span class="ipa">/aɪ/</span>; <b>gh</b> thường câm.',
+    sampleWord:'high', sampleIPA:'/haɪ/', sound:'/aɪ/',
+    note:'Đừng đọc từng chữ i-g-h. Hãy nhớ cả cụm <b>igh</b> = <b>/aɪ/</b>.',
+    prompt:['Từ có cụm igh không?', 'Âm chính em cần giữ là /aɪ/ hay âm khác?', 'Nếu bỏ gh đi trong đầu, em đọc có dễ hơn không?'],
+    words:[
+      {word:'night', ipa:'/naɪt/', meaning:'ban đêm'}, {word:'light', ipa:'/laɪt/', meaning:'ánh sáng'}, {word:'right', ipa:'/raɪt/', meaning:'đúng'}, {word:'fight', ipa:'/faɪt/', meaning:'chiến đấu'}, {word:'sigh', ipa:'/saɪ/', meaning:'thở dài'}, {word:'thigh', ipa:'/θaɪ/', meaning:'bắp đùi'}, {word:'bright', ipa:'/braɪt/', meaning:'sáng sủa'}, {word:'flight', ipa:'/flaɪt/', meaning:'chuyến bay'}, {word:'fright', ipa:'/fraɪt/', meaning:'sợ hãi'}, {word:'might', ipa:'/maɪt/', meaning:'có thể'}, {word:'tight', ipa:'/taɪt/', meaning:'chặt'}, {word:'knight', ipa:'/naɪt/', meaning:'hiệp sĩ'}, {word:'slight', ipa:'/slaɪt/', meaning:'nhẹ nhàng'}, {word:'tonight', ipa:'/təˈnaɪt/', meaning:'tối nay'}, {word:'midnight', ipa:'/ˈmɪdnaɪt/', meaning:'nửa đêm'}
+    ]
+  },
+  {
+    id:'set6', color:'green', title:'a + r → /ɑː/', rule:'Khi <b>a</b> đứng trước <b>r</b>, cụm này thường đọc là <span class="ipa">/ɑː/</span>.',
+    sampleWord:'car', sampleIPA:'/kɑːr/', sound:'/ɑː/',
+    note:'Nhìn thấy <b>ar</b> trong nhiều từ một âm tiết → nghĩ ngay đến âm dài <b>/ɑː/</b>.',
+    prompt:['Em thấy nguyên âm nào đứng trước r?', 'Cụm ar trong nhóm này thường phát âm ra sao?', 'Em thử ghép phụ âm đầu + /ɑː/ + âm cuối xem có đọc được từ không?'],
+    words:[
+      {word:'bar', ipa:'/bɑːr/', meaning:'quán bar'}, {word:'far', ipa:'/fɑːr/', meaning:'xa'}, {word:'star', ipa:'/stɑːr/', meaning:'ngôi sao'}, {word:'park', ipa:'/pɑːrk/', meaning:'công viên'}, {word:'dark', ipa:'/dɑːrk/', meaning:'tối'}, {word:'farm', ipa:'/fɑːrm/', meaning:'nông trại'}, {word:'arm', ipa:'/ɑːrm/', meaning:'cánh tay'}, {word:'art', ipa:'/ɑːrt/', meaning:'nghệ thuật'}, {word:'part', ipa:'/pɑːrt/', meaning:'một phần'}, {word:'smart', ipa:'/smɑːrt/', meaning:'thông minh'}, {word:'start', ipa:'/stɑːrt/', meaning:'bắt đầu'}, {word:'card', ipa:'/kɑːrd/', meaning:'thẻ'}, {word:'hard', ipa:'/hɑːrd/', meaning:'chăm chỉ / khó'}, {word:'garden', ipa:'/ˈɡɑːrdən/', meaning:'khu vườn'}, {word:'market', ipa:'/ˈmɑːrkɪt/', meaning:'chợ'}
+    ]
+  },
+  {
+    id:'set7', color:'orange', title:'war → /wɔː/', rule:'Khi từ bắt đầu bằng <b>war</b>, phần <b>ar</b> thường đọc gần với <span class="ipa">/ɔː/</span>.',
+    sampleWord:'war', sampleIPA:'/wɔːr/', sound:'/ɔː/',
+    note:'Đây là nhóm đặc biệt của <b>ar</b>. Thấy <b>war-</b> thì đừng đọc /ɑː/ như car.',
+    prompt:['Từ có bắt đầu bằng war không?', 'Nhóm war có đọc giống ar trong car không?', 'Em cần đổi sang âm nào để đọc cho đúng hơn?'],
+    words:[
+      {word:'warm', ipa:'/wɔːrm/', meaning:'ấm áp'}, {word:'warn', ipa:'/wɔːrn/', meaning:'cảnh báo'}, {word:'ward', ipa:'/wɔːrd/', meaning:'phòng bệnh'}, {word:'warp', ipa:'/wɔːrp/', meaning:'làm cong'}, {word:'warrior', ipa:'/ˈwɔːriər/', meaning:'chiến binh'}, {word:'wardrobe', ipa:'/ˈwɔːrdroʊb/', meaning:'tủ quần áo'}, {word:'warlock', ipa:'/ˈwɔːrlɒk/', meaning:'phù thủy'}, {word:'warrant', ipa:'/ˈwɔːrənt/', meaning:'lệnh / sự bảo đảm'}, {word:'warfare', ipa:'/ˈwɔːrfeər/', meaning:'chiến tranh'}, {word:'warmth', ipa:'/wɔːrmθ/', meaning:'sự ấm áp'}
+    ]
+  },
+  {
+    id:'set8', color:'blue', title:'o + r → /ɔː/', rule:'Khi <b>o</b> đứng trước <b>r</b>, cụm này thường đọc là <span class="ipa">/ɔː/</span>.',
+    sampleWord:'for', sampleIPA:'/fɔːr/', sound:'/ɔː/',
+    note:'Nhìn thấy <b>or</b> → thường nghĩ đến âm tròn môi <b>/ɔː/</b>.',
+    prompt:['Em nhìn thấy cụm chữ nào?', 'Cụm or này thường cho âm gì?', 'Em thử kéo tròn môi một chút khi đọc âm này nhé?'],
+    words:[
+      {word:'or', ipa:'/ɔːr/', meaning:'hoặc'}, {word:'nor', ipa:'/nɔːr/', meaning:'cũng không'}, {word:'born', ipa:'/bɔːrn/', meaning:'sinh ra'}, {word:'corn', ipa:'/kɔːrn/', meaning:'ngô'}, {word:'horn', ipa:'/hɔːrn/', meaning:'còi / sừng'}, {word:'morn', ipa:'/mɔːrn/', meaning:'buổi sáng'}, {word:'torn', ipa:'/tɔːrn/', meaning:'bị rách'}, {word:'cork', ipa:'/kɔːrk/', meaning:'nút bần'}, {word:'pork', ipa:'/pɔːrk/', meaning:'thịt lợn'}, {word:'fork', ipa:'/fɔːrk/', meaning:'cái dĩa'}, {word:'port', ipa:'/pɔːrt/', meaning:'cảng'}, {word:'sort', ipa:'/sɔːrt/', meaning:'loại'}, {word:'short', ipa:'/ʃɔːrt/', meaning:'ngắn / thấp'}, {word:'storm', ipa:'/stɔːrm/', meaning:'bão'}, {word:'horse', ipa:'/hɔːrs/', meaning:'con ngựa'}
+    ]
+  },
+  {
+    id:'set9', color:'purple', title:'wor → /ɜː/', rule:'Nhóm <b>wor</b> là nhóm đặc biệt: thường đọc là <span class="ipa">/ɜː/</span>, không đọc /ɔː/ như or thông thường.',
+    sampleWord:'word', sampleIPA:'/wɜːd/', sound:'/ɜː/',
+    note:'Mẹo nhớ: thấy <b>wor</b> trong word, work, world... hãy đổi sang âm <b>/ɜː/</b>.',
+    prompt:['Từ có cụm wor không?', 'Nếu có wor, em có dùng âm /ɔː/ không?', 'Vậy âm đúng em cần nhớ là gì?'],
+    words:[
+      {word:'work', ipa:'/wɜːrk/', meaning:'làm việc'}, {word:'worm', ipa:'/wɜːrm/', meaning:'con giun'}, {word:'world', ipa:'/wɜːrld/', meaning:'thế giới'}, {word:'worse', ipa:'/wɜːrs/', meaning:'tệ hơn'}, {word:'worst', ipa:'/wɜːrst/', meaning:'tệ nhất'}, {word:'worth', ipa:'/wɜːrθ/', meaning:'giá trị'}, {word:'worthy', ipa:'/ˈwɜːrði/', meaning:'xứng đáng'}, {word:'worship', ipa:'/ˈwɜːrʃɪp/', meaning:'thờ cúng'}, {word:'workout', ipa:'/ˈwɜːrkaʊt/', meaning:'tập thể dục'}, {word:'workforce', ipa:'/ˈwɜːrkfɔːrs/', meaning:'lực lượng lao động'}
+    ]
+  },
+  {
+    id:'set10', color:'green', title:'e + r → /ɜː/', rule:'Khi <b>e</b> đứng trước <b>r</b>, cụm này thường đọc là <span class="ipa">/ɜː/</span>.',
+    sampleWord:'her', sampleIPA:'/hɜːr/', sound:'/ɜː/',
+    note:'Nhìn thấy <b>er</b> trong nhiều từ → thường nghĩ đến âm giữa miệng <b>/ɜː/</b>.',
+    prompt:['Từ có er không?', 'Âm của er trong nhóm này là gì?', 'Em có thể đọc thử chậm: h + /ɜː/ + r không?'],
+    words:[
+      {word:'per', ipa:'/pɜːr/', meaning:'mỗi'}, {word:'term', ipa:'/tɜːrm/', meaning:'học kỳ'}, {word:'germ', ipa:'/dʒɜːrm/', meaning:'vi khuẩn'}, {word:'verb', ipa:'/vɜːrb/', meaning:'động từ'}, {word:'fern', ipa:'/fɜːrn/', meaning:'cây dương xỉ'}, {word:'herd', ipa:'/hɜːrd/', meaning:'đàn gia súc'}, {word:'jerk', ipa:'/dʒɜːrk/', meaning:'co giật / ngốc'}, {word:'clerk', ipa:'/klɜːrk/', meaning:'nhân viên'}, {word:'serve', ipa:'/sɜːrv/', meaning:'phục vụ'}, {word:'nerve', ipa:'/nɜːrv/', meaning:'dây thần kinh'}, {word:'perfect', ipa:'/ˈpɜːrfɪkt/', meaning:'hoàn hảo'}, {word:'person', ipa:'/ˈpɜːrsn/', meaning:'người'}, {word:'service', ipa:'/ˈsɜːrvɪs/', meaning:'dịch vụ'}, {word:'mercy', ipa:'/ˈmɜːrsi/', meaning:'lòng khoan dung'}, {word:'expert', ipa:'/ˈekspɜːrt/', meaning:'chuyên gia'}
+    ]
+  },
+  {
+    id:'set11', color:'purple', title:'i + r → /ɜː/', rule:'Khi <b>i</b> đứng trước <b>r</b>, cụm này thường đọc là <span class="ipa">/ɜː/</span>.',
+    sampleWord:'bird', sampleIPA:'/bɜːd/', sound:'/ɜː/',
+    note:'Đừng đọc i theo tên chữ cái. Trong nhóm <b>ir</b>, em thường chuyển sang <b>/ɜː/</b>.',
+    prompt:['Em có thấy cụm ir không?', 'Trong nhóm này i còn đọc /aɪ/ hay /ɪ/ không?', 'Vậy em nhớ âm chung nào cho ir?'],
+    words:[
+      {word:'sir', ipa:'/sɜːr/', meaning:'ngài'}, {word:'stir', ipa:'/stɜːr/', meaning:'khuấy'}, {word:'girl', ipa:'/ɡɜːrl/', meaning:'cô gái'}, {word:'dirt', ipa:'/dɜːrt/', meaning:'bụi bẩn'}, {word:'shirt', ipa:'/ʃɜːrt/', meaning:'áo sơ mi'}, {word:'skirt', ipa:'/skɜːrt/', meaning:'chân váy'}, {word:'third', ipa:'/θɜːrd/', meaning:'thứ ba'}, {word:'birth', ipa:'/bɜːrθ/', meaning:'sự sinh ra'}, {word:'first', ipa:'/fɜːrst/', meaning:'đầu tiên'}, {word:'chirp', ipa:'/tʃɜːrp/', meaning:'tiếng chim kêu'}, {word:'twirl', ipa:'/twɜːrl/', meaning:'xoay vòng'}, {word:'whirl', ipa:'/wɜːrl/', meaning:'quay cuồng'}, {word:'thirsty', ipa:'/ˈθɜːrsti/', meaning:'khát nước'}, {word:'dirty', ipa:'/ˈdɜːrti/', meaning:'bẩn thỉu'}, {word:'birthday', ipa:'/ˈbɜːrθdeɪ/', meaning:'sinh nhật'}
+    ]
+  },
+  {
+    id:'set12', color:'orange', title:'u + r → /ɜː/', rule:'Khi <b>u</b> đứng trước <b>r</b>, cụm này thường đọc là <span class="ipa">/ɜː/</span>.',
+    sampleWord:'fur', sampleIPA:'/fɜːr/', sound:'/ɜː/',
+    note:'Nhìn thấy <b>ur</b> trong burn, turn, hurt... em thường nghĩ tới âm <b>/ɜː/</b>.',
+    prompt:['Từ có cụm ur không?', 'Nhóm ur thường đọc ra âm gì?', 'Em thử ghép phụ âm đầu + /ɜː/ + phụ âm cuối nhé?'],
+    words:[
+      {word:'burn', ipa:'/bɜːrn/', meaning:'đốt cháy'}, {word:'turn', ipa:'/tɜːrn/', meaning:'xoay / lượt'}, {word:'hurt', ipa:'/hɜːrt/', meaning:'làm đau'}, {word:'blur', ipa:'/blɜːr/', meaning:'làm mờ'}, {word:'spur', ipa:'/spɜːr/', meaning:'thúc đẩy'}, {word:'surf', ipa:'/sɜːrf/', meaning:'lướt sóng'}, {word:'curb', ipa:'/kɜːrb/', meaning:'lề đường'}, {word:'curl', ipa:'/kɜːrl/', meaning:'uốn xoăn'}, {word:'hurl', ipa:'/hɜːrl/', meaning:'ném mạnh'}, {word:'nurse', ipa:'/nɜːrs/', meaning:'y tá'}, {word:'purse', ipa:'/pɜːrs/', meaning:'ví nữ'}, {word:'curse', ipa:'/kɜːrs/', meaning:'lời nguyền'}, {word:'purple', ipa:'/ˈpɜːrpl/', meaning:'màu tím'}, {word:'turkey', ipa:'/ˈtɜːrki/', meaning:'gà tây'}, {word:'burger', ipa:'/ˈbɜːrɡər/', meaning:'bánh kẹp'}
+    ]
+  }
+];
+function normalizeIPA(s){return (s||'').toLowerCase().replace(/\s+/g,'').replace(/[\[\]]/g,'').replace(/ˈ|ˌ/g,'');}
+function renderExtended(){
+  const html = `
+  <div class="grid cols2">
+    <div class="card"><span class="tag purple">Mở rộng</span><h3>Bảng quy tắc & bài tập tự điền phiên âm</h3><p class="muted">Ở phần này, học sinh nhìn <b>quy tắc phát âm</b> → xem <b>từ mẫu</b> → tự điền <b>phiên âm IPA</b> cho từ thực hành. Mỗi nhóm có nút <b>chấm nhanh</b>, <b>hiện đáp án</b> và <b>làm lại</b>.</p><div class="formula">quy tắc → nhận diện cụm chữ → đoán âm chính → viết IPA của cả từ</div></div>
+    <div class="card"><span class="tag green">Cách làm</span><h3>Quy trình tự học 4 bước</h3><ul class="list"><li><span class="check">1</span> Nhìn cụm chữ nổi bật: ay/ai, oy/oi, ee, eigh, igh, ar, or, er, ir, ur, wor.</li><li><span class="check">2</span> Gọi tên âm chính trước khi viết phiên âm.</li><li><span class="check">3</span> Tự điền IPA của cả từ vào ô trống.</li><li><span class="check">4</span> Bấm chấm để kiểm tra, rồi sửa lại nếu sai.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Tổng quan 12 nhóm luyện tập</h3><div class="extended-summary">${extendedSets.map((s,i)=>`<div class="score"><b>${i+1}</b><br><span class="small">${s.title}</span></div>`).join('')}</div></div>
+  ${extendedSets.map((set, idx)=>`
+    <div class="exercise-card" style="margin-top:18px">
+      <div class="exercise-head" style="background:linear-gradient(135deg,var(--${set.color}),${set.color==='blue'?'#2a8cff':set.color==='purple'?'#9b5de5':set.color==='green'?'#20c997':'#ff922b'})">
+        <span>${idx+1}. ${set.title}</span>
+        <span class="answer-chip">Âm trọng tâm ${set.sound}</span>
+      </div>
+      <div class="exercise-body">
+        <div class="example-box">
+          <div class="example-item"><b>Quy tắc phát âm</b>${set.rule}</div>
+          <div class="example-item"><b>Từ mẫu</b>${set.sampleWord}<br><span class="ipa">${set.sampleIPA}</span></div>
+          <div class="example-item"><b>Mẹo nhớ</b>${set.note}</div>
+        </div>
+        <div class="socratic"><h4>Khung tư duy Socrate</h4><ol>${set.prompt.map(q=>`<li>${q}</li>`).join('')}</ol></div>
+        <div class="exercise-tools">
+          <button class="btn primary" onclick="checkSet('${set.id}')">Chấm nhóm này</button>
+          <button class="btn green" onclick="showAnswers('${set.id}')">Hiện đáp án</button>
+          <button class="btn ghost" onclick="resetSet('${set.id}')">Làm lại</button>
+          <button class="btn orange" onclick="speak('${set.sampleWord}')">🔊 Nghe từ mẫu</button>
+          <span class="small" id="score-${set.id}">Chưa chấm</span>
+        </div>
+        <div class="exercise-table-wrap">
+          <table class="exercise-table"><thead><tr><th>STT</th><th>Từ vựng thực hành</th><th>Nghĩa</th><th>Học sinh tự điền phiên âm</th><th>Đáp án</th><th>Nghe</th></tr></thead><tbody>
+            ${set.words.map((row,j)=>`<tr id="row-${set.id}-${j}"><td>${j+1}</td><td><b>${row.word}</b></td><td class="muted">${row.meaning}</td><td><input id="input-${set.id}-${j}" type="text" placeholder="Ví dụ: /deɪ/" /></td><td><span id="ans-${set.id}-${j}" class="hidden answer-chip">${row.ipa}</span></td><td><button class="soundbtn" onclick="speak('${row.word}')">🔊</button></td></tr>`).join('')}
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  `).join('')}
+  <div class="card" style="margin-top:18px"><h3>Ghi nhớ cuối bài</h3><div class="grid cols3"><div class="note"><strong>Chốt 1</strong><br>Không đọc từng chữ rời nhau. Hãy nhìn <b>cụm chữ</b>.</div><div class="note"><strong>Chốt 2</strong><br>Viết IPA là cách kiểm tra xem em có thật sự hiểu quy tắc hay chưa.</div><div class="note"><strong>Chốt 3</strong><br>Sai không sao. Quan trọng là biết <b>mình sai ở cụm nào</b> để sửa đúng gốc.</div></div></div>
+  `;
+  document.getElementById('extended').innerHTML = html;
+}
+function checkSet(id){
+  const set=extendedSets.find(s=>s.id===id); let correct=0;
+  set.words.forEach((row,j)=>{
+    const input=document.getElementById(`input-${id}-${j}`);
+    const tr=document.getElementById(`row-${id}-${j}`);
+    const user=normalizeIPA(input.value); const ans=normalizeIPA(row.ipa);
+    tr.classList.remove('ok','no');
+    if(user && user===ans){ tr.classList.add('ok'); correct++; }
+    else if(user){ tr.classList.add('no'); }
+  });
+  document.getElementById(`score-${id}`).textContent = `Kết quả: ${correct}/${set.words.length} đúng`;
+}
+function showAnswers(id){
+  const set=extendedSets.find(s=>s.id===id);
+  set.words.forEach((row,j)=>{ document.getElementById(`ans-${id}-${j}`).classList.remove('hidden'); });
+}
+function resetSet(id){
+  const set=extendedSets.find(s=>s.id===id);
+  set.words.forEach((row,j)=>{ document.getElementById(`input-${id}-${j}`).value=''; document.getElementById(`row-${id}-${j}`).classList.remove('ok','no'); document.getElementById(`ans-${id}-${j}`).classList.add('hidden'); });
+  document.getElementById(`score-${id}`).textContent='Chưa chấm';
+}
+
+
+
+const sampleWordMeta = {
+  set1:{word:'play', ipa:'/pleɪ/', meaning:'chơi'},
+  set2:{word:'boy', ipa:'/bɔɪ/', meaning:'cậu bé'},
+  set3:{word:'see', ipa:'/siː/', meaning:'nhìn thấy'},
+  set4:{word:'eight', ipa:'/eɪt/', meaning:'số tám'},
+  set5:{word:'high', ipa:'/haɪ/', meaning:'cao'},
+  set6:{word:'car', ipa:'/kɑːr/', meaning:'xe hơi'},
+  set7:{word:'war', ipa:'/wɔːr/', meaning:'chiến tranh'},
+  set8:{word:'for', ipa:'/fɔːr/', meaning:'cho / vì'},
+  set9:{word:'word', ipa:'/wɜːd/', meaning:'từ'},
+  set10:{word:'her', ipa:'/hɜːr/', meaning:'cô ấy'},
+  set11:{word:'bird', ipa:'/bɜːd/', meaning:'con chim'},
+  set12:{word:'fur', ipa:'/fɜːr/', meaning:'lông thú'}
+};
+const segmentRuleConfigs = {
+  set1:{clusters:['ay','ai'], sound:'/eɪ/'},
+  set2:{clusters:['oy','oi'], sound:'/ɔɪ/'},
+  set3:{clusters:['ee'], sound:'/iː/'},
+  set4:{clusters:['eigh'], sound:'/eɪ/'},
+  set5:{clusters:['igh'], sound:'/aɪ/'},
+  set6:{clusters:['ar'], sound:'/ɑː/'},
+  set7:{specialPrefix:'war', clusterStart:1, clusterLen:2, sound:'/ɔː/'},
+  set8:{clusters:['or'], sound:'/ɔː/'},
+  set9:{specialPrefix:'wor', clusterStart:1, clusterLen:2, sound:'/ɜː/'},
+  set10:{clusters:['er'], sound:'/ɜː/'},
+  set11:{clusters:['ir'], sound:'/ɜː/'},
+  set12:{clusters:['ur'], sound:'/ɜː/'}
+};
+const segmentOverrides = {
+  delay:{parts:['de','lay'], ipa:['/dɪ/','/leɪ/']},
+  afraid:{parts:['a','fraid'], ipa:['/ə/','/freɪd/']},
+  annoy:{parts:['an','noy'], ipa:['/ə/','/nɔɪ/']},
+  enjoy:{parts:['en','joy'], ipa:['/ɪn/','/dʒɔɪ/']},
+  employ:{parts:['em','ploy'], ipa:['/ɪm/','/plɔɪ/']},
+  destroy:{parts:['de','stroy'], ipa:['/dɪ/','/strɔɪ/']},
+  weighty:{parts:['weigh','ty'], ipa:['/weɪ/','/ti/']},
+  neighbor:{parts:['neigh','bor'], ipa:['/neɪ/','/bər/']},
+  eighteen:{parts:['eigh','teen'], ipa:['/eɪ/','/tiːn/']},
+  eighty:{parts:['eigh','ty'], ipa:['/eɪ/','/ti/']},
+  lightweight:{parts:['light','weight'], ipa:['/laɪt/','/weɪt/']},
+  tonight:{parts:['to','night'], ipa:['/tə/','/naɪt/']},
+  midnight:{parts:['mid','night'], ipa:['/mɪd/','/naɪt/']},
+  garden:{parts:['gar','den'], ipa:['/ɡɑːr/','/dən/']},
+  market:{parts:['mar','ket'], ipa:['/mɑːr/','/kɪt/']},
+  warrior:{parts:['war','rior'], ipa:['/wɔːr/','/iər/']},
+  wardrobe:{parts:['war','drobe'], ipa:['/wɔːr/','/droʊb/']},
+  warlock:{parts:['war','lock'], ipa:['/wɔːr/','/lɒk/']},
+  warrant:{parts:['war','rant'], ipa:['/wɔːr/','/rənt/']},
+  warfare:{parts:['war','fare'], ipa:['/wɔːr/','/feər/']},
+  worthy:{parts:['wor','thy'], ipa:['/wɜːr/','/ði/']},
+  worship:{parts:['wor','ship'], ipa:['/wɜːr/','/ʃɪp/']},
+  workout:{parts:['work','out'], ipa:['/wɜːrk/','/aʊt/']},
+  workforce:{parts:['work','force'], ipa:['/wɜːrk/','/fɔːrs/']},
+  perfect:{parts:['per','fect'], ipa:['/pɜːr/','/fɪkt/']},
+  person:{parts:['per','son'], ipa:['/pɜːr/','/sən/']},
+  service:{parts:['ser','vice'], ipa:['/sɜːr/','/vɪs/']},
+  mercy:{parts:['mer','cy'], ipa:['/mɜːr/','/si/']},
+  expert:{parts:['ex','pert'], ipa:['/eks/','/pɜːrt/']},
+  thirsty:{parts:['thir','sty'], ipa:['/θɜːr/','/sti/']},
+  dirty:{parts:['dir','ty'], ipa:['/dɜːr/','/ti/']},
+  birthday:{parts:['birth','day'], ipa:['/bɜːrθ/','/deɪ/']},
+  purple:{parts:['pur','ple'], ipa:['/pɜːr/','/pəl/']},
+  turkey:{parts:['tur','key'], ipa:['/tɜːr/','/ki/']},
+  burger:{parts:['bur','ger'], ipa:['/bɜːr/','/ɡər/']}
+};
+const distractorIpas = ['/eɪ/','/ɔɪ/','/iː/','/aɪ/','/ɑː/','/ɔː/','/ɜː/','/d/','/t/','/k/','/n/','/m/','/s/','/r/','/l/'];
+function uniq(arr){ return [...new Set(arr.filter(Boolean))]; }
+function wrapIpa(s){ return s ? (s.startsWith('/') ? s : `/${s}/`) : ''; }
+function cleanIpa(s){ return (s||'').replace(/^\//,'').replace(/\/$/,'').replace(/[ˈˌ.]/g,''); }
+function consonantChunkToIpa(chunk){
+  if(!chunk) return '';
+  const lower = chunk.toLowerCase();
+  if(/[aeiou]/.test(lower)) return null;
+  const map = {'tch':'tʃ','ch':'tʃ','sh':'ʃ','ph':'f','th':'θ','wr':'r','kn':'n','wh':'w','ck':'k','ng':'ŋ','qu':'kw','x':'ks','c':'k','g':'g','j':'dʒ','y':'j'};
+  let out=''; let i=0;
+  while(i<lower.length){
+    const tri = lower.slice(i,i+3);
+    const bi = lower.slice(i,i+2);
+    const one = lower[i];
+    if(map[tri]){ out += map[tri]; i+=3; continue; }
+    if(map[bi]){ out += map[bi]; i+=2; continue; }
+    if(one==='c'){
+      const next = lower[i+1] || '';
+      out += 'eiy'.includes(next) ? 's' : 'k'; i++; continue;
+    }
+    if(one==='g'){
+      const next = lower[i+1] || '';
+      out += 'eiy'.includes(next) ? 'dʒ' : 'g'; i++; continue;
+    }
+    const single = {b:'b',d:'d',f:'f',h:'h',k:'k',l:'l',m:'m',n:'n',p:'p',q:'k',r:'r',s:'s',t:'t',v:'v',w:'w',z:'z'};
+    out += single[one] || one; i++;
+  }
+  return out;
+}
+function makeSegmentExercise(id, word, meaning, parts, ipaParts){
+  const pool = uniq([...ipaParts, ...distractorIpas.filter(x=>!ipaParts.includes(x)).slice(0, Math.max(2, ipaParts.length))]);
+  return {id, word, meaning, parts, ipa: ipaParts, pool};
+}
+function fallbackWholeWord(item,id){
+  return makeSegmentExercise(id, item.word, item.meaning, [item.word], [item.ipa]);
+}
+function buildGenericSegment(item, cfg, id){
+  const word = item.word;
+  const lower = word.toLowerCase();
+  let idx = -1, len = 0;
+  if(cfg.specialPrefix){
+    const pos = lower.indexOf(cfg.specialPrefix);
+    if(pos !== -1){ idx = pos + cfg.clusterStart; len = cfg.clusterLen; }
+  } else {
+    for(const c of cfg.clusters){
+      const pos = lower.indexOf(c);
+      if(pos !== -1){ idx = pos; len = c.length; break; }
+    }
+  }
+  if(idx === -1) return fallbackWholeWord(item,id);
+  const before = word.slice(0, idx);
+  const cluster = word.slice(idx, idx + len);
+  const after = word.slice(idx + len);
+  if(/[aeiou]/i.test(before)) return fallbackWholeWord(item,id);
+  const beforeIpa = before ? consonantChunkToIpa(before) : '';
+  if(before && !beforeIpa) return fallbackWholeWord(item,id);
+  let remain = cleanIpa(item.ipa);
+  const core = cleanIpa(cfg.sound);
+  const parts = []; const ipaParts = [];
+  if(before){
+    if(remain.startsWith(beforeIpa)) remain = remain.slice(beforeIpa.length);
+    parts.push(before); ipaParts.push(wrapIpa(beforeIpa));
+  }
+  parts.push(cluster); ipaParts.push(cfg.sound);
+  if(remain.startsWith(core)) remain = remain.slice(core.length);
+  else {
+    const pos = remain.indexOf(core);
+    if(pos !== -1) remain = remain.slice(pos + core.length);
+  }
+  if(after){
+    const tail = remain || consonantChunkToIpa(after);
+    ipaParts.push(wrapIpa(tail || '?'));
+    parts.push(after);
+  }
+  return makeSegmentExercise(id, item.word, item.meaning, parts, ipaParts);
+}
+function buildSegmentExercises(){
+  const items = [];
+  let count = 1;
+  extendedSets.forEach(set => {
+    const sample = sampleWordMeta[set.id];
+    if(sample) items.push({setId:set.id, word:sample.word, ipa:sample.ipa, meaning:sample.meaning});
+    set.words.forEach(w => items.push({setId:set.id, word:w.word, ipa:w.ipa, meaning:w.meaning}));
+  });
+  const seen = new Set();
+  const exercises = [];
+  items.forEach(item => {
+    const key = `${item.setId}::${item.word.toLowerCase()}`;
+    if(seen.has(key)) return;
+    seen.add(key);
+    const id = `seg${count++}`;
+    const override = segmentOverrides[item.word.toLowerCase()];
+    if(override){ exercises.push(makeSegmentExercise(id, item.word, item.meaning, override.parts, override.ipa)); return; }
+    exercises.push(buildGenericSegment(item, segmentRuleConfigs[item.setId], id));
+  });
+  return exercises;
+}
+const segmentExercises = buildSegmentExercises();
+
+let selectedChip = null;
+function renderSegment(){
+  document.getElementById('segment').innerHTML = `
+    <div class="grid cols2">
+      <div class="card"><span class="tag blue">Bài tập mới</span><h3>Tách âm bằng cách kéo - thả phiên âm</h3><p class="muted">Học sinh nhìn <b>các mảnh chữ</b> của từ, rồi <b>nhấc/kéo</b> mảnh phiên âm thích hợp đặt vào đúng ô. Cách này giúp các em hiểu bản chất: <b>mỗi cụm chữ tạo ra âm gì</b>.</p><div class="formula">nhìn cụm chữ → chọn âm đúng → ghép lại thành phiên âm hoàn chỉnh</div></div>
+      <div class="card"><span class="tag green">Cách làm</span><h3>Quy trình 4 bước</h3><ul class="list"><li><span class="check">1</span> Đọc từ và tách thành từng cụm chữ nhỏ.</li><li><span class="check">2</span> Nhìn các thẻ phiên âm ở bên dưới.</li><li><span class="check">3</span> Kéo hoặc bấm chọn thẻ IPA rồi đặt vào ô trống.</li><li><span class="check">4</span> Bấm chấm bài để xem đúng hay sai.</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Khung tư duy Socrate</h3><div class="grid cols3"><div class="note"><strong>Câu hỏi 1</strong><br>Từ này tách thành mấy phần? Phần nào là <b>cụm nguyên âm</b>?</div><div class="note"><strong>Câu hỏi 2</strong><br>Phần nguyên âm đó thuộc quy tắc nào: <b>ay/ai</b>, <b>oy/oi</b>, <b>ee</b>, <b>eigh</b>, <b>igh</b>, hay <b>nguyên âm + r</b>?</div><div class="note"><strong>Câu hỏi 3</strong><br>Nếu ghép từng âm nhỏ lại, em có đọc ra cả từ được không?</div></div></div>
+    <div class="segment-actions" style="margin:18px 0 8px 0"><button class="btn primary" onclick="checkSegmentAll()">Chấm tất cả</button><button class="btn ghost" onclick="resetSegmentAll()">Làm lại</button><span class="segment-result" id="segment-summary">Chưa chấm</span></div>
+    ${segmentExercises.map((ex,i)=>renderSegmentCard(ex,i)).join('')}
+  `;
+  bindSegmentDnD();
+}
+function renderSegmentCard(ex,i){
+  return `<div class="segment-card" style="margin-top:16px">
+      <div class="segment-top"><div><span class="tag purple">Bài ${i+1}</span></div><button class="soundbtn" onclick="speak('${ex.word}')">🔊 Nghe</button></div>
+      <div class="segment-note"><b>Gợi ý:</b> Nhìn từ ở ô vàng → tách theo từng mảnh chữ ở hàng màu da → kéo phiên âm đúng vào hàng màu xanh.</div>
+      <div class="segment-sheet">
+        <div class="segment-table">
+          <div><span class="word-banner">${ex.word}</span><span class="word-meaning">(${ex.meaning})</span></div>
+          <div class="segment-grid" style="grid-template-columns:repeat(${ex.parts.length}, minmax(92px,auto))">
+            <div class="grapheme-row">${ex.parts.map(p=>`<div class="grapheme-box">${p}</div>`).join('')}</div>
+            <div class="ipa-row">${ex.parts.map((p,idx)=>`<div class="drop-slot" id="slot-${ex.id}-${idx}" data-ex="${ex.id}" data-index="${idx}" onclick="slotClick('${ex.id}',${idx})"></div>`).join('')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-pool" id="pool-${ex.id}">${shuffle(ex.pool).map((ipa,idx)=>`<div class="ipa-chip" draggable="true" data-ex="${ex.id}" data-ipa="${ipa}" data-chipid="${ex.id}-${idx}" onclick="selectChip(this)">${ipa}</div>`).join('')}</div>
+      <div class="segment-actions"><button class="btn green" onclick="checkSegment('${ex.id}')">Chấm bài này</button><button class="btn orange" onclick="showSegmentAnswer('${ex.id}')">Hiện đáp án</button><button class="btn ghost" onclick="resetSegment('${ex.id}')">Làm lại bài này</button><span class="segment-result" id="result-${ex.id}">Chưa chấm</span></div>
+    </div>`;
+}
+function bindSegmentDnD(){
+  document.querySelectorAll('.ipa-chip').forEach(ch=>{
+    ch.addEventListener('dragstart',e=>{ selectedChip=ch; e.dataTransfer.setData('text/plain', ch.dataset.chipid); });
+  });
+  document.querySelectorAll('.drop-slot').forEach(slot=>{
+    slot.addEventListener('dragover',e=>e.preventDefault());
+    slot.addEventListener('drop',e=>{ e.preventDefault(); placeChipInSlot(selectedChip||document.querySelector(`[data-chipid="${e.dataTransfer.getData('text/plain')}"]`), slot); });
+  });
+}
+function selectChip(el){
+  document.querySelectorAll('.ipa-chip').forEach(c=>c.classList.remove('selected'));
+  if(selectedChip===el){selectedChip=null; return;}
+  selectedChip=el; el.classList.add('selected');
+}
+function slotClick(exId,index){
+  const slot=document.getElementById(`slot-${exId}-${index}`);
+  if(slot.dataset.ipa){
+    const chip=makeChip(exId, slot.dataset.ipa);
+    document.getElementById(`pool-${exId}`).appendChild(chip);
+    slot.textContent=''; slot.dataset.ipa=''; slot.classList.remove('filled','seg-ok','seg-no');
+    bindSegmentDnD();
+    return;
+  }
+  if(selectedChip) placeChipInSlot(selectedChip,slot);
+}
+function makeChip(exId, ipa){
+  const div=document.createElement('div');
+  div.className='ipa-chip'; div.draggable=true; div.dataset.ex=exId; div.dataset.ipa=ipa; div.dataset.chipid=`${exId}-r-${Math.random().toString(36).slice(2,7)}`; div.textContent=ipa; div.onclick=function(){selectChip(div)};
+  div.addEventListener('dragstart',e=>{ selectedChip=div; e.dataTransfer.setData('text/plain', div.dataset.chipid); });
+  return div;
+}
+function placeChipInSlot(chip, slot){
+  if(!chip || !slot) return;
+  const exId=slot.dataset.ex;
+  if(chip.dataset.ex!==exId) return;
+  if(slot.dataset.ipa){
+    const old=makeChip(exId, slot.dataset.ipa); document.getElementById(`pool-${exId}`).appendChild(old);
+  }
+  slot.textContent = chip.dataset.ipa; slot.dataset.ipa = chip.dataset.ipa; slot.classList.add('filled'); slot.classList.remove('seg-ok','seg-no');
+  chip.remove();
+  document.querySelectorAll('.ipa-chip').forEach(c=>c.classList.remove('selected')); selectedChip=null;
+}
+function checkSegment(exId){
+  const ex=segmentExercises.find(x=>x.id===exId); let correct=0;
+  ex.ipa.forEach((ans,idx)=>{
+    const slot=document.getElementById(`slot-${exId}-${idx}`); slot.classList.remove('seg-ok','seg-no');
+    if((slot.dataset.ipa||'')===ans){ slot.classList.add('seg-ok'); correct++; } else { slot.classList.add('seg-no'); }
+  });
+  document.getElementById(`result-${exId}`).textContent=`Kết quả: ${correct}/${ex.ipa.length} đúng`;
+  state.attempts += ex.ipa.length; state.right += correct; state.done += ex.ipa.length; save();
+}
+function showSegmentAnswer(exId){
+  const ex=segmentExercises.find(x=>x.id===exId); resetSegment(exId);
+  ex.ipa.forEach((ans,idx)=>{ const slot=document.getElementById(`slot-${exId}-${idx}`); slot.textContent=ans; slot.dataset.ipa=ans; slot.classList.add('filled','seg-ok'); });
+  document.getElementById(`pool-${exId}`).innerHTML='';
+  document.getElementById(`result-${exId}`).textContent='Đã hiện đáp án';
+}
+function resetSegment(exId){
+  const ex=segmentExercises.find(x=>x.id===exId);
+  ex.parts.forEach((_,idx)=>{ const slot=document.getElementById(`slot-${exId}-${idx}`); slot.textContent=''; slot.dataset.ipa=''; slot.classList.remove('filled','seg-ok','seg-no'); });
+  document.getElementById(`pool-${exId}`).innerHTML=shuffle(ex.pool).map((ipa,idx)=>`<div class="ipa-chip" draggable="true" data-ex="${ex.id}" data-ipa="${ipa}" data-chipid="${ex.id}-${idx}-${Math.random().toString(36).slice(2,5)}" onclick="selectChip(this)">${ipa}</div>`).join('');
+  document.getElementById(`result-${exId}`).textContent='Chưa chấm';
+  selectedChip=null; bindSegmentDnD();
+}
+function checkSegmentAll(){
+  let total=0, correct=0;
+  segmentExercises.forEach(ex=>{ checkSegment(ex.id); total+=ex.ipa.length; ex.ipa.forEach((ans,idx)=>{ if((document.getElementById(`slot-${ex.id}-${idx}`).dataset.ipa||'')===ans) correct++; }); });
+  document.getElementById('segment-summary').textContent=`Tổng: ${correct}/${total} ô đúng`;
+}
+function resetSegmentAll(){ segmentExercises.forEach(ex=>resetSegment(ex.id)); document.getElementById('segment-summary').textContent='Chưa chấm'; }
+
+const optionsIPA = ['/æ/','/e/','/ɒ/','/ɪ/','/ʌ/','/eɪ/','/iː/','/əʊ/','/aɪ/','/juː/','/ɑː/','/ɔː/','/ɜː/','/ɔɪ/'];
+let state = JSON.parse(localStorage.getItem('vowelAppState')||'{"done":0,"right":0,"attempts":0}');
+function save(){localStorage.setItem('vowelAppState',JSON.stringify(state));updateProgress();}
+function updateProgress(){const pct=Math.min(100,Math.round((state.done/90)*100));document.getElementById('bar').style.width=pct+'%';document.getElementById('progressText').textContent=`${pct}% hoàn thành • Đúng ${state.right}/${state.attempts}`;}
+function speak(text){
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.75; speechSynthesis.speak(u);}catch(e){}
+}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function escapeHtml(s){return s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}
+
+function renderLearn(){
+  document.getElementById('learn').innerHTML=`
+  <div class="grid cols3">
+    <div class="card"><span class="tag blue">Bản chất</span><h3>Từ 1 âm tiết có “trạng thái” âm</h3><p class="muted">Muốn đọc đúng, ta không đọc từng chữ cái rời rạc. Ta nhìn <b>mẫu chữ</b> quanh nguyên âm rồi suy ra âm.</p><div class="formula">mẫu chữ → âm nguyên âm → đọc cả từ</div></div>
+    <div class="card"><span class="tag green">Quy trình</span><h3>4 bước làm bài</h3><ul class="list"><li><span class="check">1</span> Tìm nguyên âm chính.</li><li><span class="check">2</span> Nhìn chữ đứng sau nguyên âm.</li><li><span class="check">3</span> So với 4 nhóm quy tắc.</li><li><span class="check">4</span> Chọn âm IPA phù hợp.</li></ul></div>
+    <div class="card"><span class="tag orange">Mẹo nhớ</span><h3>Đừng đoán theo mặt chữ</h3><p class="muted">Ví dụ cùng chữ <b>a</b>: <b>cat</b> đọc /æ/, <b>cake</b> đọc /eɪ/, <b>car</b> đọc /ɑː/. Vì vậy phải nhìn <span class="hl">môi trường của nguyên âm</span>.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Sơ đồ tư duy nhanh</h3><div class="grid cols4">${rules.map(r=>`<div class="rule-card rule-${r.color}"><div class="rule-head">${r.icon}. ${r.name}</div><div class="rule-body"><p class="muted">${r.concept}</p><span class="tag ${r.color}">${r.short}</span></div></div>`).join('')}</div></div>`;
+}
+function renderRules(){
+  document.getElementById('rules').innerHTML=`<div class="grid cols2">${rules.map(r=>`
+    <div class="rule-card rule-${r.color}">
+      <div class="rule-head">${r.icon}. ${r.name}</div>
+      <div class="rule-body">
+        <p class="muted">${r.concept}</p>
+        ${r.items.map(it=>`<div class="line"><span><b>${it[0]}</b> → ${it[1]}</span><span class="ipa">${it[2]}</span></div><div class="small">Ví dụ: ${it[3]}</div>`).join('')}
+      </div>
+    </div>`).join('')}</div>
+    <div class="card" style="margin-top:18px"><h3>Khung tư duy khi làm bài</h3><div class="grid cols3"><div class="note"><strong>1. Nhìn mẫu</strong><br>Nguyên âm đứng một mình, đi với e cuối, đi với r hay nằm trong cụm đôi?</div><div class="note"><strong>2. Gọi tên quy tắc</strong><br>Không trả lời ngay. Hãy nói được: “từ này thuộc nhóm nào”.</div><div class="note"><strong>3. Đối chiếu IPA</strong><br>So âm em chọn với bảng quy tắc, rồi đọc thử cả từ.</div></div></div>`;
+}
+let flashIndex=0;
+function renderFlash(){
+  const w=words[flashIndex];
+  document.getElementById('flash').innerHTML=`<div class="flash-wrap">
+    <div>
+      <div id="fc" class="flashcard">
+        <div><div class="word">${w.w}</div><div class="pattern">${w.pattern}</div><div class="answer"><div class="ipa">${w.ipa}</div><p>${w.tip}</p></div></div>
+      </div>
+      <div class="flash-actions"><button class="btn primary" onclick="document.getElementById('fc').classList.toggle('show')">Lật thẻ</button><button class="btn green" onclick="speak('${w.w}')">🔊 Nghe từ</button><button class="btn orange" onclick="nextFlash()">Thẻ tiếp theo</button></div>
+    </div>
+    <div class="card"><h3>Cách học flashcard</h3><ul class="list"><li><span class="check">✓</span> Nhìn từ, tự đoán âm nguyên âm.</li><li><span class="check">✓</span> Nói tên quy tắc trước khi lật thẻ.</li><li><span class="check">✓</span> Bấm nghe, đọc nhại lại 3 lần.</li></ul><hr style="border:0;border-top:1px solid #e5e7eb;margin:16px 0"><div class="scorebox"><div class="score"><b>${flashIndex+1}</b><br><span class="small">/ ${words.length}</span></div><div class="score"><b>${w.ans}</b><br><span class="small">Âm chính</span></div><div class="score"><b>${rules.find(r=>r.id===w.rule).icon}</b><br><span class="small">Nhóm</span></div></div></div>
+  </div>`;
+}
+function nextFlash(){flashIndex=(flashIndex+1)%words.length;state.done++;save();renderFlash();}
+
+let currentPractice;
+function renderPractice(){
+  currentPractice=pick(words);
+  const ruleOpts=shuffle(rules).slice(0,4);
+  if(!ruleOpts.find(r=>r.id===currentPractice.rule)){ruleOpts[0]=rules.find(r=>r.id===currentPractice.rule)}
+  const shuffled=shuffle(ruleOpts);
+  document.getElementById('practice').innerHTML=`
+  <div class="grid cols2">
+    <div class="card"><div class="progressline"><span class="tag green">Luyện nhận diện nhóm</span><button class="soundbtn" onclick="speak('${currentPractice.w}')">🔊 Nghe</button></div><div class="question">Từ <span class="hl">${currentPractice.w}</span> thuộc nhóm quy tắc nào?</div><div class="options">${shuffled.map(r=>`<button class="option" onclick="checkPractice(this,'${r.id}')">${r.icon}. ${r.name}<br><span class="small">${r.short}</span></button>`).join('')}</div><div id="practiceFeedback" class="feedback"></div></div>
+    <div class="card"><h3>Nhắc lại quy trình</h3><ul class="list"><li><span class="check">→</span> Tìm nguyên âm/cụm nguyên âm trong từ.</li><li><span class="check">→</span> Xem sau nó là phụ âm, e cuối, r hay cụm đôi.</li><li><span class="check">→</span> Gọi tên quy tắc rồi mới chọn đáp án.</li></ul><div class="flash-actions"><button class="btn primary" onclick="renderPractice()">Câu khác</button></div></div>
+  </div>`;
+}
+function checkPractice(btn,ruleId){
+  const ok=ruleId===currentPractice.rule; state.attempts++; state.done++; if(ok) state.right++; save();
+  document.querySelectorAll('#practice .option').forEach(o=>o.disabled=true);
+  btn.classList.add(ok?'correct':'wrong');
+  const fb=document.getElementById('practiceFeedback'); fb.className='feedback '+(ok?'ok':'no');
+  const rule=rules.find(r=>r.id===currentPractice.rule);
+  fb.innerHTML = ok ? `✅ Chính xác! <b>${currentPractice.w}</b> thuộc nhóm <b>${rule.name}</b>. ${currentPractice.tip}` : `❌ Chưa đúng. <b>${currentPractice.w}</b> thuộc nhóm <b>${rule.name}</b>. ${currentPractice.tip}`;
+}
+let quizItem;
+function makeQuiz(){
+  quizItem=pick(words);
+  let ops=shuffle([quizItem.ans,...shuffle(optionsIPA.filter(x=>x!==quizItem.ans)).slice(0,3)]);
+  document.getElementById('quiz').innerHTML=`<div class="grid cols2">
+    <div class="card"><div class="progressline"><span class="tag orange">Quiz chọn âm</span><button class="soundbtn" onclick="speak('${quizItem.w}')">🔊 Nghe từ</button></div><div class="question">Nguyên âm chính trong <span class="hl">${quizItem.w}</span> đọc là âm nào?</div><p class="muted">Mẫu: ${quizItem.pattern}</p><div class="options">${ops.map(op=>`<button class="option" onclick="checkQuiz(this,'${op}')"><span class="ipa">${op}</span></button>`).join('')}</div><div id="quizFeedback" class="feedback"></div><div class="quiz-actions"><button class="btn primary" onclick="makeQuiz()">Câu tiếp theo</button></div></div>
+    <div class="card"><h3>Bảng gợi ý nhanh</h3><div class="syllable-box">${rules.map(r=>`<div class="mini-card"><span class="tag ${r.color}">${r.name}</span><p class="small">${r.items.slice(0,3).map(i=>`${i[0]} → ${i[2]}`).join('<br>')}</p></div>`).join('')}</div></div>
+  </div>`;
+}
+function checkQuiz(btn,ans){
+  const ok=ans===quizItem.ans; state.attempts++; state.done++; if(ok) state.right++; save();
+  document.querySelectorAll('#quiz .option').forEach(o=>o.disabled=true);
+  btn.classList.add(ok?'correct':'wrong');
+  const fb=document.getElementById('quizFeedback'); fb.className='feedback '+(ok?'ok':'no');
+  fb.innerHTML= ok ? `✅ Đúng! ${quizItem.w} ${quizItem.ipa}. ${quizItem.tip}` : `❌ Đáp án đúng là <span class="ipa">${quizItem.ans}</span>. ${quizItem.w} ${quizItem.ipa}. ${quizItem.tip}`;
+}
+let testQuestions=[], testIndex=0, testScore=0;
+function startTest(){
+  testQuestions=shuffle(words).slice(0,20).map(w=>({w, type:Math.random()>.45?'sound':'rule'})); testIndex=0; testScore=0; renderTestQ();
+}
+function renderTestQ(){
+  const area=document.getElementById('test');
+  if(testIndex>=testQuestions.length){
+    const percent=Math.round(testScore/testQuestions.length*100);
+    area.innerHTML=`<div class="card"><h3>Hoàn thành Mini Test</h3><div class="scorebox"><div class="score"><b>${testScore}</b><br>câu đúng</div><div class="score"><b>${testQuestions.length}</b><br>tổng câu</div><div class="score"><b>${percent}%</b><br>kết quả</div></div><p class="muted">${percent>=80?'Rất tốt! Có thể chuyển sang luyện nghe và đọc câu.':percent>=60?'Đã nắm cơ bản. Hãy ôn lại các nhóm còn sai.':'Cần ôn lại bảng quy tắc trước rồi làm lại test.'}</p><button class="btn primary" onclick="startTest()">Làm lại</button></div>`; return;
+  }
+  const q=testQuestions[testIndex], w=q.w;
+  let ops, correct, prompt;
+  if(q.type==='sound'){ correct=w.ans; ops=shuffle([correct,...shuffle(optionsIPA.filter(x=>x!==correct)).slice(0,3)]); prompt=`Âm chính trong <span class="hl">${w.w}</span> là gì?`; }
+  else { correct=w.rule; ops=shuffle(rules.map(r=>r.id)); prompt=`Từ <span class="hl">${w.w}</span> thuộc nhóm quy tắc nào?`; }
+  area.innerHTML=`<div class="card"><div class="progressline"><span class="tag purple">Mini Test ${testIndex+1}/${testQuestions.length}</span><button class="soundbtn" onclick="speak('${w.w}')">🔊 Nghe</button></div><div class="question">${prompt}</div><p class="muted">Hãy suy nghĩ: nguyên âm nằm trong mẫu nào?</p><div class="options">${ops.map(op=>`<button class="option" onclick="checkTest(this,'${op}','${correct}')">${q.type==='sound'?`<span class="ipa">${op}</span>`:rules.find(r=>r.id===op).name}</button>`).join('')}</div><div id="testFeedback" class="feedback"></div></div>`;
+}
+function checkTest(btn,ans,correct){
+  const q=testQuestions[testIndex], w=q.w, ok=ans===correct; state.attempts++; state.done++; if(ok){state.right++; testScore++;} save();
+  document.querySelectorAll('#test .option').forEach(o=>o.disabled=true);
+  btn.classList.add(ok?'correct':'wrong');
+  const fb=document.getElementById('testFeedback'); fb.className='feedback '+(ok?'ok':'no');
+  const correctText=q.type==='sound'?correct:rules.find(r=>r.id===correct).name;
+  fb.innerHTML=(ok?'✅ Đúng! ':'❌ Chưa đúng. ')+`Đáp án: <b>${correctText}</b>. ${w.tip}<div class="quiz-actions"><button class="btn primary" onclick="testIndex++;renderTestQ()">Tiếp tục</button></div>`;
+}
+renderLearn();renderRules();renderFlash();renderPractice();makeQuiz();renderExtended();renderSegment();startTest();updateProgress();
+</script>
+</body>
+</html>
